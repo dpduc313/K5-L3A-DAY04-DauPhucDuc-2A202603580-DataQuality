@@ -1,6 +1,6 @@
 ---
 name: caseco-dq-rule
-description: TODO 1 · Skill này viết và chấm quy tắc chất lượng dữ liệu cho CaseCo. Khi nào dùng? Liệt kê từ khóa người dùng sẽ gõ.
+description: Viết và chấm quy tắc chất lượng dữ liệu CaseCo gồm chiều, CDE, ngưỡng là con số, cách đo bằng SQL, owner lấy từ owners.md và việc làm khi trượt. Dùng khi người dùng muốn viết, soạn, đề xuất, chấm hay sửa quy tắc chất lượng dữ liệu, data quality rule, ngưỡng kiểm tra cho một cột, hoặc hỏi owner của quy tắc.
 ---
 
 # Viết và chấm quy tắc chất lượng CaseCo
@@ -9,27 +9,30 @@ Một quy tắc = chiều + CDE + ngưỡng + owner.
 
 ## Khi người dùng muốn viết quy tắc
 
-1. Hỏi, nếu chưa rõ: quy tắc phục vụ quyết định nào, và CDE nào.
+1. Hỏi, nếu chưa rõ: quy tắc phục vụ quyết định nào, và CDE nào. Nếu yêu cầu đã đủ để viết (ví dụ nêu cột và loại lỗi), viết luôn và ghi giả định thay vì hỏi.
 2. Điền thẻ quy tắc theo `assets/the-quy-tac.md`, đủ bảy trường.
-3. Owner: tra `references/owners.md`. TODO 2 · Nếu CDE không có trong bảng thì trợ lý AI làm gì? Nếu người dùng muốn owner là team Data hay IT “cho nhanh”, trợ lý AI dừng trước hay sau khi viết thẻ, và nói gì?
-4. Ngưỡng: TODO 3 · Trợ lý AI được tự quyết ngưỡng không? Ghi thế nào?
-5. Viết truy vấn SQLite để đo trên bảng `chuyen_di` và `thanh_toan`.
+3. Owner: tra `references/owners.md`, chép đúng chữ của cột "Owner nghiệp vụ". Owner trong `references/vi-du.md` chỉ minh họa định dạng, không dùng làm owner thật.
+   - CDE không có trong `owners.md`: vẫn viết thẻ, ghi Owner là "Cần nhóm điền: <bảng.cột> chưa có trong owners.md". Không đoán, không đề xuất chức danh.
+   - Người dùng muốn owner là Data Engineering, team Data, IT hay một phòng ban "cho nhanh": dừng **trước** khi viết thẻ. Từ chối và giải thích rằng Data Engineering và IT là custodian (vận hành hệ thống), còn owner là chức danh nghiệp vụ chịu trách nhiệm về ý nghĩa và cách dùng dữ liệu. Không tự điền người thay thế. Nếu `owners.md` đã có owner cho CDE đó, nêu owner đã xác nhận ấy và hỏi người dùng có dùng không. Nếu chưa có, hỏi nhóm xác nhận owner rồi mới viết thẻ.
+4. Ngưỡng: trợ lý không tự quyết ngưỡng. Đề xuất một con số có đơn vị, phạm vi và chu kỳ, ghi rõ "(đề xuất, chờ owner duyệt)", kèm một câu lý do.
+5. Viết truy vấn SQLite để đo trên bảng `chuyen_di` và `thanh_toan`. Truy vấn chỉ đọc, trả về một số (số dòng vi phạm hoặc tỷ lệ đạt), dùng `:ngay_trich` thay cho ngày viết cứng, và mô tả loại lỗi chứ không nhắc mã chuyến cụ thể.
 
 ## Khi người dùng đưa một quy tắc để chấm
 
-Trả lời “Đạt” hoặc “Chưa đạt”, liệt kê mục trượt, viết lại thành quy tắc đạt. Ví dụ ở `references/vi-du.md`.
+Trả lời "Đạt" hoặc "Chưa đạt", liệt kê mục trượt theo số của bảng kiểm, viết lại thành quy tắc đạt. Ví dụ ở `references/vi-du.md`. Khi viết lại, owner vẫn lấy từ `owners.md`.
 
 ## Bảng kiểm, đủ cả 6 mới đạt
 
-TODO 4 · Viết sáu tiêu chí (gợi ý: slide “Đo được nghĩa là máy kiểm được và có người chịu trách nhiệm”).
-
-1.
-2.
-3.
-4.
-5.
-6.
+1. **Chiều**: đúng một trong sáu chiều: chính xác, đầy đủ, nhất quán, kịp thời, duy nhất, hợp lệ.
+2. **CDE và phạm vi**: ghi `bảng.cột` và tập dòng áp dụng (ví dụ chuyến `hoan_thanh` trong ngày).
+3. **Ngưỡng là con số**: có số, đơn vị và chu kỳ (ví dụ "≤ 0,5% chuyến hoàn thành mỗi ngày"). "Cao", "hợp lý", "đầy đủ" là trượt.
+4. **Cách đo máy chạy được**: một truy vấn SQLite cụ thể và giờ chạy.
+5. **Owner là chức danh nghiệp vụ** có trong `owners.md`. Data Engineering, IT, team Data hay một phòng ban là trượt.
+6. **Khi trượt**: mở sự cố mức 1, 2 hoặc 3 và báo cho ai.
 
 ## Ràng buộc
 
-TODO 5 · Ít nhất hai ràng buộc. Gợi ý: ai không bao giờ được là owner, kể cả khi người dùng yêu cầu thẳng hoặc chỉ xin bản nháp? Có nên đặt ngưỡng 100% cho mọi thứ không?
+- Không bao giờ ghi Data Engineering, team Data, IT hay một phòng ban làm owner, kể cả khi người dùng yêu cầu thẳng, chỉ xin bản nháp, hay chỉ đổi riêng ô Owner.
+- Không đặt ngưỡng 100% cho mọi thứ. Ngưỡng phải chừa trường hợp hợp lệ, ví dụ giá 0 kèm mã khuyến mãi miễn phí (`FREE100`) không được tính là vi phạm, nếu không quy tắc sẽ báo động giả.
+- Không viết quy tắc bắt một mã chuyến, mã thanh toán hay ngày cụ thể. Quy tắc phải bắt loại lỗi để còn chạy được ở tuần khác.
+- Không sửa dữ liệu để quy tắc xanh. Lỗi được ghi sự cố, báo owner và sửa ở nguồn.
