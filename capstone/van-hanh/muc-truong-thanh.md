@@ -1,14 +1,16 @@
-# Mức trưởng thành governance của CaseCo · Nhóm …
+# Mức trưởng thành governance của CaseCo · Cá nhân dpduc313
 
 > Chép điểm nhóm đã chấm ở Ngày 2 rồi cập nhật dòng **Chất lượng dữ liệu** theo [handout 10](../../docs/handouts/10-lineage-va-quy-tac-sql.md). Điểm 1–5. Mọi điểm từ 2 trở lên phải có bằng chứng là **đường dẫn tới một file trong repo** ("cho tôi xem"). Ngày 4 kiểm bằng chứng của dòng Chất lượng dữ liệu trong repo này (mốc --ngay-5); các dòng khác ghi đường dẫn ở repo Ngày 2 hoặc Ngày 3.
 
+Năm dòng đầu chép từ bảng Ngày 3 (`VOX304/K5-L3-Track5-Day03-TheFirstTable-MetadataCatalog`, `capstone/van-hanh/muc-truong-thanh.md`). Chỉ dòng Chất lượng dữ liệu được cập nhật ở Ngày 4.
+
 | Chiều | Điểm (1–5) | Bằng chứng (đường dẫn file) | Bước tiếp theo |
 |---|---|---|---|
-| Vai trò | … | … | … |
-| Cơ quan và quyết định | … | … | … |
-| Chính sách và tiêu chuẩn | … | … | … |
-| Metadata và glossary | … | … | … |
-| Chất lượng dữ liệu | … | … | … |
-| Bảo vệ dữ liệu cá nhân | … | … | … |
+| Vai trò | 2 | Repo Ngày 2 `VOX304/K5-L3-Track5-Day02-NhomFirstTable-GovernanceCouncil`, `ngay-02/lab-hoi-dong.md`: có phân vai owner, steward, custodian cho dữ liệu chuyến đi; chưa ghi theo từng bảng | Lập danh sách bảng, ghi owner, steward, custodian cho từng bảng và ban hành để áp dụng chung |
+| Cơ quan và quyết định | 2 | Repo Ngày 2 `VOX304/K5-L3-Track5-Day02-NhomFirstTable-GovernanceCouncil`, `capstone/quyet-dinh/0002-sms-khuyen-mai-theo-tuyen.md`, `capstone/quyet-dinh/0003-chia-se-doi-tac-bao-hiem.md`: có tầng và người ký; chưa thấy văn bản ban hành tầng, nhịp họp | Viết so-do-governance.md (bốn tầng, thành phần, người ký, nhịp họp, tín hiệu leo thang), trình duyệt và ban hành |
+| Chính sách và tiêu chuẩn | 1 | Chưa có bằng chứng | Viết 1 chính sách và 1 tiêu chuẩn cho dữ liệu chuyến đi; ghi người duyệt, người thi hành, cách đo; giao người giữ |
+| Metadata và glossary | 4 | Repo Ngày 3 `VOX304/K5-L3-Track5-Day03-TheFirstTable-MetadataCatalog`: `capstone/catalog/README.md` có 11/11 dòng đủ owner, mô tả đã duyệt và cột dữ liệu cá nhân; `capstone/thuat-ngu.md` có 10 thuật ngữ có steward và người duyệt; `capstone/catalog/hop-dong-chuyen-di.md` có ngưỡng là con số và báo trước 14 ngày | Sửa thuật ngữ "Doanh thu theo kênh" để tính hoàn tiền theo mốc `thanh_toan_luc`; thêm hợp đồng cho `thanh_toan` |
+| Chất lượng dữ liệu | 3 | [`capstone/chat-luong/dq_rules.sql`](../chat-luong/dq_rules.sql) có 12 quy tắc chạy được trên tuần 48, phủ sáu chiều, có một quy tắc đối chiếu hai bảng; [`capstone/chat-luong/sla.csv`](../chat-luong/sla.csv) có ngưỡng số, hành động và SLA 4/24/72 giờ; thẻ ở [`capstone/chat-luong/quy-tac-cde.md`](../chat-luong/quy-tac-cde.md). Đã có [`ngay-04/nhat-ky-su-co.md`](../../ngay-04/nhat-ky-su-co.md), [`capstone/chat-luong/lineage-cot.md`](../chat-luong/lineage-cot.md) và [`capstone/chat-luong/hop-dong-chat-luong.md`](../chat-luong/hop-dong-chat-luong.md), nhưng chưa ghi 4 vì ngưỡng của DQ-R07 đến DQ-R12 chưa được owner duyệt và sự cố DQ-1 chưa có nguyên nhân gốc đã chốt | Owner duyệt ngưỡng DQ-R07 đến DQ-R12; trả lời phần "Cần hỏi thêm" của DQ-1 để chốt nguyên nhân gốc; thêm quy tắc bắt `ket_thuc_luc` ở tương lai, rồi chấm lại mức 4 |
+| Bảo vệ dữ liệu cá nhân | 1 | Đã phân vai DPO, nhưng chưa thấy cách làm lặp lại được hay kết quả đánh giá tác động | Lập quy trình rà soát dữ liệu nhạy cảm và đánh giá tác động; ghi người làm, thời hạn, nơi lưu kết quả |
 
-Chiều nhóm muốn nâng trước khi hết khóa, và vì sao: …
+Chiều nhóm muốn nâng trước khi hết khóa, và vì sao: Bảo vệ dữ liệu cá nhân, vì dữ liệu chuyến đi và số điện thoại được đề xuất dùng cho marketing và chia sẻ ra ngoài, trong khi chưa kiểm tra xong danh mục dữ liệu nhạy cảm và chưa thấy kết quả đánh giá tác động.

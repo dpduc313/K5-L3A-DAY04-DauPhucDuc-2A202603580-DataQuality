@@ -94,3 +94,87 @@
 | Phục vụ quyết định | Đặc trưng chấm điểm tài xế, xếp chuyến ưu tiên và thưởng tuần |
 
 **Nguồn:** Claude Code (Claude Opus 5.5) nháp vì Gemini hết quota; dpduc313 duyệt ngưỡng, mức và hành động · **Hành động khi trượt:** cách ly
+
+### DQ-R07 · Kênh ngoài miền giá trị
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.kenh` · mọi chuyến, theo ngày đặt |
+| Ngưỡng | 0 chuyến có `kenh` ngoài {ung_dung, doi_tac, doanh_nghiep} mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R07 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo Steward dữ liệu chuyến đi |
+| Phục vụ quyết định | Doanh thu theo kênh trên dashboard của Giám đốc Kinh doanh: giá trị như `app` hay `Doi tac` tạo ra một kênh lạ và làm hụt doanh thu kênh thật |
+
+**Nguồn:** Claude Code (Claude Opus 5.5) nháp theo khuôn DQ-R01 đến DQ-R06 khi dpduc313 nhờ điền phần trước Ngày 5; ngưỡng, mức và hành động chờ dpduc313 duyệt · **Hành động khi trượt:** cách ly
+
+### DQ-R08 · Thanh toán không ghi theo VND
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `thanh_toan.don_vi` · mọi thanh toán, theo ngày thanh toán |
+| Ngưỡng | 0 thanh toán có `don_vi` khác `VND` mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R08 · chạy lúc 06:00 hằng ngày, trước bước 3 của pipeline |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 1, báo Trưởng khối Tài chính |
+| Phục vụ quyết định | Doanh thu báo cáo: bước 3 cộng thẳng `so_tien`, nên một thanh toán ghi theo nghìn đồng làm doanh thu kênh hụt gần 1.000 lần (sự cố DQ-1) |
+
+**Nguồn:** Claude Code (Claude Opus 5.5) nháp từ quy tắc mới đề xuất trong sự cố DQ-1 khi dpduc313 nhờ điền phần trước Ngày 5; ngưỡng, mức và hành động chờ dpduc313 duyệt · **Hành động khi trượt:** chặn
+
+### DQ-R09 · Số tiền thanh toán lệch giá cước
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Nhất quán |
+| CDE và phạm vi | `thanh_toan.so_tien` · thanh toán `thanh_cong` ghi `VND`, đối chiếu với `chuyen_di.gia_cuoc_vnd` của chuyến tương ứng |
+| Ngưỡng | 0 thanh toán có `so_tien` khác `gia_cuoc_vnd` mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R09 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 2, báo Steward dữ liệu doanh thu |
+| Phục vụ quyết định | Đối soát doanh thu giữa ứng dụng và hệ thống thanh toán |
+
+**Nguồn:** Claude Code (Claude Opus 5.5) nháp theo khuôn DQ-R01 đến DQ-R06 khi dpduc313 nhờ điền phần trước Ngày 5; ngưỡng, mức và hành động chờ dpduc313 duyệt · **Hành động khi trượt:** cách ly
+
+### DQ-R10 · Chuyến hoàn thành vào kho trễ
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Kịp thời |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · chuyến `hoan_thanh` có `ghi_nhan_luc` trễ hơn `ket_thuc_luc` quá 120 phút, trong dữ liệu trích lúc `:ngay_trich` |
+| Ngưỡng | 0 chuyến trễ quá 120 phút mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R10 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Vận hành |
+| Khi trượt | Mở sự cố mức 3, báo Steward dữ liệu chuyến đi |
+| Phục vụ quyết định | Doanh thu ngày: chuyến vào kho trễ bị tính sang ngày chạy sau, nên số của ngày trước bị thiếu |
+
+**Nguồn:** Claude Code (Claude Opus 5.5) nháp theo khuôn DQ-R01 đến DQ-R06, ngưỡng 120 phút lấy theo `profile.py`; dpduc313 nhờ điền phần trước Ngày 5, ngưỡng, mức và hành động chờ dpduc313 duyệt · **Hành động khi trượt:** cảnh báo
+
+### DQ-R11 · Chuyến bị ghi hai lần
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Duy nhất |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · mọi chuyến; đếm số dòng thừa khi một `chuyen_id` xuất hiện hơn một lần |
+| Ngưỡng | 0 dòng thừa mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R11 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo Steward dữ liệu chuyến đi |
+| Phục vụ quyết định | Số chuyến và doanh thu theo kênh: chuyến lặp bị đếm hai lần ở bước 3 |
+
+**Nguồn:** Claude Code (Claude Opus 5.5) nháp theo khuôn DQ-R01 đến DQ-R06 khi dpduc313 nhờ điền phần trước Ngày 5; ngưỡng, mức và hành động chờ dpduc313 duyệt · **Hành động khi trượt:** cách ly
+
+### DQ-R12 · Chuyến hoàn thành không có thanh toán
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Đầy đủ |
+| CDE và phạm vi | `thanh_toan.so_tien` · chuyến `hoan_thanh` không có thanh toán `thanh_cong` nào; trừ chuyến giá 0 có mã khuyến mãi (ví dụ `FREE100`) vì chuyến miễn phí không cần thanh toán |
+| Ngưỡng | 0 chuyến vi phạm mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R12 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 2, báo Steward dữ liệu doanh thu |
+| Phục vụ quyết định | Doanh thu theo kênh: chuyến hoàn thành không có thanh toán làm doanh thu thấp hơn số chuyến |
+
+**Nguồn:** Claude Code (Claude Opus 5.5) nháp theo khuôn DQ-R01 đến DQ-R06 khi dpduc313 nhờ điền phần trước Ngày 5; ngưỡng, mức và hành động chờ dpduc313 duyệt · **Hành động khi trượt:** cảnh báo

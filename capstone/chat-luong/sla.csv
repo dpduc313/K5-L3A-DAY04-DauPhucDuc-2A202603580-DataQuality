@@ -1,1 +1,13 @@
 ma_quy_tac,cde,chieu,nguong,hanh_dong,muc_do,owner,sla_khoanh_vung_gio,bao_cho
+DQ-R01,chuyen_di.gia_cuoc_vnd,Đầy đủ,0 chuyến vi phạm mỗi ngày,chan,1,Trưởng khối Vận hành,4,Trưởng khối Tài chính
+DQ-R02,chuyen_di.gia_cuoc_vnd,Chính xác,0 chuyến vi phạm mỗi ngày,cach_ly,2,Trưởng khối Vận hành,24,Steward dữ liệu chuyến đi
+DQ-R03,chuyen_di.trang_thai,Hợp lệ,0 chuyến có trang_thai ngoài {hoan_thanh; huy} mỗi ngày,chan,1,Trưởng khối Vận hành,4,Trưởng khối Tài chính
+DQ-R04,chuyen_di.trang_thai,Nhất quán,0 chuyến vi phạm mỗi ngày,canh_bao,3,Trưởng khối Vận hành,72,Steward dữ liệu chuyến đi
+DQ-R05,chuyen_di.tai_xe_id,Hợp lệ,0 chuyến vi phạm mỗi ngày,cach_ly,2,Trưởng khối Vận hành,24,Trưởng nhóm Quản lý tài xế
+DQ-R06,chuyen_di.tai_xe_id,Đầy đủ,0 chuyến vi phạm mỗi ngày,cach_ly,2,Trưởng khối Vận hành,24,Trưởng nhóm Quản lý tài xế
+DQ-R07,chuyen_di.kenh,Hợp lệ,0 chuyến có kenh ngoài {ung_dung; doi_tac; doanh_nghiep} mỗi ngày,cach_ly,2,Trưởng khối Vận hành,24,Steward dữ liệu chuyến đi
+DQ-R08,thanh_toan.don_vi,Hợp lệ,0 thanh toán có don_vi khác VND mỗi ngày,chan,1,Trưởng khối Tài chính,4,Trưởng khối Tài chính
+DQ-R09,thanh_toan.so_tien,Nhất quán,0 thanh toán có so_tien khác gia_cuoc_vnd mỗi ngày,cach_ly,2,Trưởng khối Tài chính,24,Steward dữ liệu doanh thu
+DQ-R10,chuyen_di.gia_cuoc_vnd,Kịp thời,0 chuyến trễ quá 120 phút mỗi ngày,canh_bao,3,Trưởng khối Vận hành,72,Steward dữ liệu chuyến đi
+DQ-R11,chuyen_di.gia_cuoc_vnd,Duy nhất,0 dòng thừa mỗi ngày,cach_ly,2,Trưởng khối Vận hành,24,Steward dữ liệu chuyến đi
+DQ-R12,thanh_toan.so_tien,Đầy đủ,0 chuyến vi phạm mỗi ngày,canh_bao,2,Trưởng khối Tài chính,24,Steward dữ liệu doanh thu
